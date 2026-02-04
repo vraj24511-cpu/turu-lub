@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Proposed Her</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('https://i.pinimg.com/originals/04/2a/ef/042aefaccd947a8c07f36b11f228ba2e.gif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.container {
+  display: none;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  gap: 20px;
+  max-width: 500px;
+  margin: 20px;
+}
+
+.container.active {
+  display: flex;
+}
+
+.gif {
+  width: 160px;
+}
+
+.btn {
+  display: flex;
+  gap: 25px;
+}
+
+.btn a {
+  text-decoration: none;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 66px;
+  box-shadow: 0.5rem 1rem 3rem hsl(0, 0%, 0%, 0.3);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* YES button green */
+.btn a.yes {
+  background: #28a745;
+  transition: transform 0.3s ease;
+}
+
+/* NO button red */
+.btn a:not(.yes) {
+  background: #dc3545;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 (GIF UPDATED HERE) -->
+<div class="container active" id="page1">
+  <img class="gif" src="https://media1.tenor.com/m/GOabrbLMl4AAAAAd/plink-cat-plink.gif" alt="cute gif" />
+  <h1>jaya will you be my valentine?</h1>
+  <p>vishal is all yours</p>
+  <div class="btn">
+    <a class="yes" onclick="yesClicked()">Yes</a>
+    <a onclick="noClicked('no1')">No</a>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="container" id="no1">
+  <img class="gif" src="https://media1.tenor.com/m/14b3oQe1uw0AAAAd/cat-crying-cat.gif" />
+  <h1>please jaya mana mt kro na 😭!</h1>
+  <p>itni jaldi na matt bolo</p>
+  <div class="btn">
+    <a class="yes" onclick="yesClicked()">Yes</a>
+    <a onclick="noClicked('no2')">No</a>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="container" id="no2">
+  <img class="gif" src="https://media1.tenor.com/m/FlMAkHrOrF8AAAAd/cat-flabbergasted.gif" />
+  <h1>Ek aur baar soch lo!</h1>
+  <p>Plzzz mannn jao</p>
+  <div class="btn">
+    <a class="yes" onclick="yesClicked()">Yes</a>
+    <a onclick="noClicked('no3')">No</a>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="container" id="no3">
+  <img class="gif" src="https://i.postimg.cc/CLKNWM2t/Snapchat-1566756623-ezgif-com-video-to-gif-converter-(1).gif" />
+  <h1>Baby man jao na!</h1>
+  <p>bhut glt baat hai yrr</p>
+  <div class="btn">
+    <a class="yes" onclick="yesClicked()">Yes</a>
+    <a id="move-random">No</a>
+  </div>
+</div>
+
+<!-- FINAL YES -->
+<div class="container" id="yes">
+  <img class="gif" src="https://media.tenor.com/mKr-KcMW9RcAAAAi/cute-bears.gif" />
+  <h1>I knew it! You love me 💖</h1>
+</div>
+
+<script>
+let yesScale = 1;
+
+function show(id) {
+  document.querySelector('.container.active').classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  applyYesSize();
+}
+
+function noClicked(nextId) {
+  yesScale += 0.25;
+  show(nextId);
+}
+
+function yesClicked() {
+  show('yes');
+}
+
+function applyYesSize() {
+  document.querySelectorAll('.yes').forEach(btn => {
+    btn.style.transform = `scale(${yesScale})`;
+  });
+}
+
+// runaway NO button
+const moveRandom = document.getElementById("move-random");
+if (moveRandom) {
+  moveRandom.addEventListener("mouseenter", function () {
+    this.style.position = "absolute";
+    this.style.top = Math.random() * 80 + "%";
+    this.style.left = Math.random() * 80 + "%";
+  });
+}
+</script>
+
+</body>
+</html>
